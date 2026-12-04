@@ -44,12 +44,22 @@ export default function LookbookImages({
   const [newUrl, setNewUrl] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    const { data } = await supabaseBrowser
+    const { data, count, error } = await supabaseBrowser
       .from(table)
-      .select('*')
+      .select('*', { count: 'exact' })
       .eq(fkColumn, lookbookId)
       .order('sort');
-    setImages((data as LookbookImage[]) ?? []);
+    if (error) {
+      alert(`이미지 목록 불러오기 실패: ${error.message}`);
+      return; // keep whatever was on screen instead of showing an empty list
+    }
+    const rows = ((data as LookbookImage[]) ?? []).filter(
+      (r) => typeof r?.id === 'string' && typeof r?.image_url === 'string' && typeof r?.sort === 'number'
+    );
+    if (count !== null && count > rows.length) {
+      alert(`이미지 ${count}개 중 ${rows.length}개만 불러왔습니다. 새로고침 후 다시 확인해주세요.`);
+    }
+    setImages(rows);
   }, [lookbookId]);
 
   useEffect(() => {
@@ -70,13 +80,15 @@ export default function LookbookImages({
   }
 
   async function update(id: string, patch: Partial<LookbookImage>) {
-    await supabaseBrowser.from(table).update(patch).eq('id', id);
+    const { error } = await supabaseBrowser.from(table).update(patch).eq('id', id);
+    if (error) alert(`저장 실패: ${error.message}`);
     load();
   }
 
   async function remove(id: string) {
     if (!confirm('이미지를 삭제할까요?')) return;
-    await supabaseBrowser.from(table).delete().eq('id', id);
+    const { error } = await supabaseBrowser.from(table).delete().eq('id', id);
+    if (error) alert(`삭제 실패: ${error.message}`);
     load();
   }
 
@@ -84,10 +96,12 @@ export default function LookbookImages({
     const target = images[index];
     const swap = images[index + delta];
     if (!target || !swap) return;
-    await Promise.all([
+    const results = await Promise.all([
       supabaseBrowser.from(table).update({ sort: swap.sort }).eq('id', target.id),
       supabaseBrowser.from(table).update({ sort: target.sort }).eq('id', swap.id),
     ]);
+    const err = results.find((r) => r.error)?.error;
+    if (err) alert(`순서 변경 실패: ${err.message}`);
     load();
   }
 
