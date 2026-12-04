@@ -71,9 +71,9 @@ const dict = {
   map_link: { en: 'View map', ko: '지도 보기', ar: 'عرض الخريطة' },
   shop_coming_soon: { en: 'Coming Soon', ko: '커밍 순', ar: 'قريباً' },
   shop_notice: {
-    en: 'Our shop is opening soon — fashion, partywear and fragrance.',
-    ko: '쇼핑몰이 곧 오픈합니다 — 패션, 파티복, 향수까지.',
-    ar: 'متجرنا يفتح قريباً — أزياء وملابس حفلات وعطور.',
+    en: 'Fashion, partywear and fragrance — born in Dubai.',
+    ko: '패션, 파티복, 향수 — 두바이에서 태어난 브랜드.',
+    ar: 'أزياء وملابس حفلات وعطور — وُلدت في دبي.',
   },
   founders_message: { en: "Founder's Message", ko: '창업자 메시지', ar: 'رسالة المؤسس' },
   sns_feed: { en: 'Follow the Journey', ko: 'SNS 피드', ar: 'تابع رحلتنا' },

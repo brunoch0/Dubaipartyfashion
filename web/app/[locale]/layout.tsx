@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     template: '%s · Bellinagrigia',
   },
   description:
-    'A taste-driven lifestyle brand born from the Dubai community and party network. Fashion, partywear and fragrance — coming soon.',
+    'A taste-driven lifestyle brand born from the Dubai community and party network. Fashion, partywear and fragrance.',
   openGraph: {
     siteName: 'Bellinagrigia',
     type: 'website',
