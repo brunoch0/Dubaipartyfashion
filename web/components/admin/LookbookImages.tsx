@@ -5,6 +5,31 @@ import { supabaseBrowser } from '@/lib/supabase-browser';
 import { ImageField, MLField } from './fields';
 import type { LookbookImage } from '@/lib/types';
 
+/** Caption editor: local draft while typing, one DB save when focus leaves the widget. */
+function CaptionField({
+  initial,
+  onSave,
+}: {
+  initial: Record<string, string> | null;
+  onSave: (v: Record<string, string>) => void;
+}) {
+  const [draft, setDraft] = useState<Record<string, string> | null>(initial);
+  return (
+    <div
+      onBlur={(e) => {
+        if (e.currentTarget.contains(e.relatedTarget)) return; // still inside (e.g. tab switch)
+        if (draft && JSON.stringify(draft) !== JSON.stringify(initial ?? {})) onSave(draft);
+      }}
+    >
+      <MLField
+        field={{ name: 'caption', label: '캡션', type: 'ml' }}
+        value={draft}
+        onChange={setDraft}
+      />
+    </div>
+  );
+}
+
 /** Image manager for a parent row (lookbook/product): add, caption, reorder, delete. */
 export default function LookbookImages({
   lookbookId,
@@ -88,10 +113,9 @@ export default function LookbookImages({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={img.image_url} alt="" className="h-28 w-20 border border-line object-cover" />
             <div className="flex-1">
-              <MLField
-                field={{ name: 'caption', label: '캡션', type: 'ml' }}
-                value={img.caption as Record<string, string> | null}
-                onChange={(v) => update(img.id, { caption: v })}
+              <CaptionField
+                initial={img.caption as Record<string, string> | null}
+                onSave={(v) => update(img.id, { caption: v })}
               />
             </div>
             <div className="flex flex-col gap-1 text-xs">

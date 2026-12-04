@@ -77,12 +77,33 @@ export function ImageField({
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState('');
 
+  /** Downscale large photos client-side before upload (camera originals are 4–12 MB). */
+  async function shrink(file: File): Promise<Blob> {
+    if (!['image/jpeg', 'image/webp'].includes(file.type)) return file; // keep png/gif as-is
+    try {
+      const bmp = await createImageBitmap(file);
+      const MAX = 2000;
+      const scale = Math.min(1, MAX / Math.max(bmp.width, bmp.height));
+      if (scale === 1 && file.size < 800_000) return file;
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(bmp.width * scale);
+      canvas.height = Math.round(bmp.height * scale);
+      canvas.getContext('2d')!.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/jpeg', 0.85));
+      return blob && blob.size < file.size ? blob : file;
+    } catch {
+      return file; // undecodable format → upload original
+    }
+  }
+
   async function upload(file: File) {
     setUploading(true);
     setError('');
-    const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg';
+    const blob = await shrink(file);
+    const ext =
+      blob !== file ? 'jpg' : file.name.split('.').pop()?.toLowerCase() || 'jpg';
     const path = `uploads/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-    const { error: err } = await supabaseBrowser.storage.from('media').upload(path, file, {
+    const { error: err } = await supabaseBrowser.storage.from('media').upload(path, blob, {
       cacheControl: '31536000',
       upsert: false,
     });
