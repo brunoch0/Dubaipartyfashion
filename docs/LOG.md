@@ -116,3 +116,5 @@
 - 2026-12-04 [검수/런칭전]: 전체 검수 — 자동점검(audit·빌드·advisors·RLS·anon프로브·헤더) + 로컬 코드리뷰 + Codex r5-r7 + 사용성(3개 언어·모바일·RTL). 수정: 관리자 캡션 blur 저장·업로드 축소·보안헤더 4종·커밍순 제거·ko about 링크·404 페이지·관리자 오류 알림. docs/reviews/20261204-prelaunch-review/STATUS.md #done (상품 draft 상태 = 파트너가 등록 작업 중, 의도 확인됨 12-04)
 - 2026-12-10: 쇼핑몰 기본 기능 점검 23항목 + Codex 교차검증 r1–r3 (docs/reviews/20261210-shop-basics-audit/). 런칭 전 권장 🔴 4건 #decision
 - 2026-12-10: 런칭 전 묶음 반영 (8530760) — 모바일 상세 이미지 가로 넘기기(주문 버튼 3.6→1.1화면), 사이즈 선택→와츠앱 문구(사이즈+상품링크), 바로결제 후 와츠앱 안내, sitemap/robots. 남은 것: 배송·환불 페이지, 카테고리, slug — 파트너 답변 대기
+- 2026-12-10: 파트너 답변 반영 (5eb9471) — 카테고리 메뉴(슬립 드레스·로브·랩 스커트, `web/lib/catalog.ts`), 상품 주소 8개 정리 + 옛 주소 308 리다이렉트, 관리자 slug 자동정리, 배송·교환 페이지(/shipping) + 푸터 링크, Jet Black 사이즈 S·M·L. DB: products.category 추가.
+- 2026-12-10: 주문방식 ②(사이트 카드결제 완결) 선택됨 — 현재 Ziina 링크는 가격별 2개라 상품·사이즈 식별 불가. Ziina API(payment_intent + webhook) 기반 결제 구축 여부 Bruno 결정 대기 #decision
