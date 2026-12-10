@@ -51,12 +51,20 @@ export default function Gallery({
       <div
         className={
           columns === 1
-            ? 'grid grid-cols-1 gap-4'
+            ? // mobile: one-image-tall swipe row so price/order sit above the fold; desktop: stacked
+              'flex snap-x snap-mandatory gap-3 overflow-x-auto lg:grid lg:grid-cols-1 lg:gap-4 lg:overflow-visible'
             : 'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'
         }
       >
         {images.map((img, i) => (
-          <figure key={img.id}>
+          <figure
+            key={img.id}
+            className={
+              columns === 1
+                ? `shrink-0 snap-start lg:w-auto ${images.length > 1 ? 'w-[85%] sm:w-[60%]' : 'w-full'}`
+                : undefined
+            }
+          >
             <button
               onClick={() => setOpen(i)}
               className="group relative block aspect-[3/4] w-full overflow-hidden bg-surface-muted"
