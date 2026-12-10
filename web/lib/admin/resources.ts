@@ -6,6 +6,9 @@
  *  mltext— multilingual textarea
  *  mlmd  — multilingual markdown body
  */
+import { CATEGORIES } from '@/lib/catalog';
+import { pick } from '@/lib/i18n';
+
 export interface FieldDef {
   name: string;
   label: string;
@@ -102,7 +105,13 @@ export const RESOURCES: Record<string, ResourceDef> = {
     titleField: 'ml:title',
     orderBy: { column: 'sort', ascending: true },
     fields: [
-      { name: 'slug', label: 'Slug (URL)', type: 'text', required: true, hint: '예: cocoa-satin-slip' },
+      { name: 'slug', label: 'Slug (URL)', type: 'text', required: true, hint: '예: cocoa-satin-slip — 저장 시 영문 소문자·하이픈으로 자동 정리' },
+      {
+        name: 'category',
+        label: '카테고리 (쇼핑몰 메뉴)',
+        type: 'select',
+        options: [{ value: '', label: '(미지정)' }, ...CATEGORIES.map((c) => ({ value: c.value, label: pick(c.label, 'ko') }))],
+      },
       {
         name: 'status',
         label: '상태',

@@ -110,6 +110,7 @@ export interface Product {
   tags: string[];
   badge: MLText;
   payment_link: string | null;
+  category: string;
   sort: number;
   status: 'published' | 'draft' | 'soldout';
 }

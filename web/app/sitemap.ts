@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '',
     '/shop',
     '/lookbook',
-    '/about',
+    '/about', '/shipping',
     ...products.map((p) => `/shop/${encodeURIComponent(p.slug)}`),
     ...lookbooks.map((b) => `/lookbook/${encodeURIComponent(b.slug)}`),
   ];

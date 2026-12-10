@@ -5,6 +5,7 @@ import { notFound, useParams, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { supabaseBrowser } from '@/lib/supabase-browser';
 import { RESOURCES } from '@/lib/admin/resources';
+import { toSlug } from '@/lib/catalog';
 import ResourceForm from '@/components/admin/ResourceForm';
 import LookbookImages from '@/components/admin/LookbookImages';
 
@@ -34,6 +35,14 @@ export default function ResourceEditPage() {
     const payload: Record<string, unknown> = {};
     for (const f of def.fields) {
       if (values[f.name] !== undefined) payload[f.name] = values[f.name];
+    }
+    // product URLs get shared in chats — keep them space/quote-free
+    if (def.table === 'products' && typeof payload.slug === 'string') {
+      payload.slug = toSlug(payload.slug);
+      if (!payload.slug) {
+        setSaving(false);
+        return 'Slug는 영문·숫자로 입력해주세요.';
+      }
     }
     let error;
     let newId: string | null = null;

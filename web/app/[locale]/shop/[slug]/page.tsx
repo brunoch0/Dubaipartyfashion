@@ -1,9 +1,10 @@
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import { isLocale, pick, type Locale } from '@/lib/i18n';
 import { t } from '@/lib/dictionary';
 import { getProduct, getWhatsApp } from '@/lib/content';
+import { toSlug } from '@/lib/catalog';
 import Gallery from '@/components/Gallery';
 import Markdown from '@/components/Markdown';
 import OrderPanel from '@/components/OrderPanel';
@@ -40,7 +41,12 @@ export default async function ProductPage({
   const l = locale as Locale;
 
   const data = await getProduct(slug);
-  if (!data) notFound();
+  if (!data) {
+    // old links with spaces/quotes → cleaned slug
+    const clean = toSlug(slug);
+    if (clean && clean !== slug && (await getProduct(clean))) permanentRedirect(`/${l}/shop/${clean}`);
+    notFound();
+  }
   const { product, images } = data;
   const whatsapp = await getWhatsApp();
 

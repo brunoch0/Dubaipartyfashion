@@ -40,6 +40,9 @@ export default async function Footer({ locale }: { locale: Locale }) {
           <Link href={`/${locale}/about`} className="hover:text-ink transition-colors">
             About
           </Link>
+          <Link href={`/${locale}/shipping`} className="hover:text-ink transition-colors">
+            {locale === 'ko' ? '배송·교환' : locale === 'ar' ? 'الشحن والاستبدال' : 'Shipping & Exchanges'}
+          </Link>
         </div>
       </div>
       <p className="pb-6 text-center text-xs text-ink-faint">
