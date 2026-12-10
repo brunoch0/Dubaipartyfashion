@@ -114,3 +114,4 @@
 
 - 2026-11-18 [검수/플랫폼결정]: 파트너 제시용 제안서 작성 — 구축 가치(AED 40-60k) + A(네이티브 유지) vs B(Shopify 재구축) 비교, B 추천. docs/제안서_플랫폼결정.html
 - 2026-12-04 [검수/런칭전]: 전체 검수 — 자동점검(audit·빌드·advisors·RLS·anon프로브·헤더) + 로컬 코드리뷰 + Codex r5-r7 + 사용성(3개 언어·모바일·RTL). 수정: 관리자 캡션 blur 저장·업로드 축소·보안헤더 4종·커밍순 제거·ko about 링크·404 페이지·관리자 오류 알림. docs/reviews/20261204-prelaunch-review/STATUS.md #done (상품 draft 상태 = 파트너가 등록 작업 중, 의도 확인됨 12-04)
+- 2026-12-10: 쇼핑몰 기본 기능 점검 23항목 + Codex 교차검증 r1–r3 (docs/reviews/20261210-shop-basics-audit/). 런칭 전 권장 🔴 4건 #decision
