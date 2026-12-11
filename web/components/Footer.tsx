@@ -41,7 +41,7 @@ export default async function Footer({ locale }: { locale: Locale }) {
             About
           </Link>
           <Link href={`/${locale}/shipping`} className="hover:text-ink transition-colors">
-            {locale === 'ko' ? '배송·교환' : locale === 'ar' ? 'الشحن والاستبدال' : 'Shipping & Exchanges'}
+            {locale === 'ko' ? '배송·교환·환불' : locale === 'ar' ? 'الشحن والإرجاع' : 'Shipping & Returns'}
           </Link>
         </div>
       </div>
