@@ -16,3 +16,11 @@ export function toSlug(s: string): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 }
+
+export const EMIRATES = ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman', 'Umm Al Quwain', 'Ras Al Khaimah', 'Fujairah'] as const;
+
+/** Partner policy 2026-12-10: Dubai 15 AED, other emirates 30 AED, free from 300 AED. */
+export function shippingFee(emirate: string, subtotal: number): number {
+  if (subtotal >= 300) return 0;
+  return emirate === 'Dubai' ? 15 : 30;
+}

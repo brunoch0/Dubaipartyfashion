@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Locale } from '@/lib/i18n';
 import LocaleSwitcher from './LocaleSwitcher';
+import CartLink from './CartLink';
 
 export default function Header({ locale }: { locale: Locale }) {
   // Navigation stays English in every locale (brand decision, 2026-07-23)
@@ -24,7 +25,10 @@ export default function Header({ locale }: { locale: Locale }) {
             </Link>
           ))}
         </nav>
-        <LocaleSwitcher locale={locale} />
+        <div className="flex items-center gap-4">
+          <CartLink locale={locale} />
+          <LocaleSwitcher locale={locale} />
+        </div>
       </div>
       {/* Mobile nav */}
       <nav className="flex gap-4 overflow-x-auto px-4 pb-2 text-sm font-medium text-ink md:hidden">

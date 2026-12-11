@@ -5,6 +5,7 @@ import { isLocale, pick, type Locale } from '@/lib/i18n';
 import { t } from '@/lib/dictionary';
 import { getProduct, getWhatsApp } from '@/lib/content';
 import { toSlug } from '@/lib/catalog';
+import { checkoutEnabled } from '@/lib/orders';
 import Gallery from '@/components/Gallery';
 import Markdown from '@/components/Markdown';
 import OrderPanel from '@/components/OrderPanel';
@@ -97,6 +98,7 @@ export default async function ProductPage({
                 whatsapp={whatsapp}
                 sizes={product.sizes}
                 paymentLink={product.payment_link}
+                checkout={checkoutEnabled}
               />
             )}
 

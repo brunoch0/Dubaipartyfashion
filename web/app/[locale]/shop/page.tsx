@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { isLocale, pick, type Locale } from '@/lib/i18n';
 import { CATEGORIES } from '@/lib/catalog';
+import { checkoutEnabled } from '@/lib/orders';
 import { t } from '@/lib/dictionary';
 import { getProducts } from '@/lib/content';
 import { ProductCard } from '@/components/cards';
@@ -46,13 +47,15 @@ export default async function ShopPage({
   return (
     <div className="mx-auto max-w-6xl px-6 py-16">
       <h1 className="font-display text-3xl sm:text-4xl">Shop</h1>
-      <p className="mt-2 text-sm text-ink-soft">
-        {l === 'ko'
-          ? '주문은 와츠앱 대화로 진행됩니다.'
-          : l === 'ar'
-            ? 'تتم الطلبات عبر محادثة واتساب.'
-            : 'Orders are placed through a WhatsApp conversation.'}
-      </p>
+      {!checkoutEnabled && (
+        <p className="mt-2 text-sm text-ink-soft">
+          {l === 'ko'
+            ? '주문은 와츠앱 대화로 진행됩니다.'
+            : l === 'ar'
+              ? 'تتم الطلبات عبر محادثة واتساب.'
+              : 'Orders are placed through a WhatsApp conversation.'}
+        </p>
+      )}
       {menu.length > 1 && (
         <nav className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm uppercase tracking-widest">
           <Link href={`/${l}/shop`} className={tab(!active)} aria-current={!active ? 'page' : undefined}>

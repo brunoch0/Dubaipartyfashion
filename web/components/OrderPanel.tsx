@@ -1,7 +1,10 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import TrackedLink from './TrackedLink';
+import { addToCart } from '@/lib/cart';
+import { track } from '@/lib/analytics';
 import type { Locale } from '@/lib/i18n';
 
 /** Size picker + WhatsApp order / Ziina pay buttons on the product page. */
@@ -13,6 +16,7 @@ export default function OrderPanel({
   whatsapp,
   sizes,
   paymentLink,
+  checkout,
 }: {
   locale: Locale;
   slug: string;
@@ -21,8 +25,13 @@ export default function OrderPanel({
   whatsapp: string;
   sizes: string[];
   paymentLink: string | null;
+  /** site cart + card checkout live (Ziina API key set) */
+  checkout: boolean;
 }) {
   const [size, setSize] = useState<string | null>(null);
+  const [added, setAdded] = useState(false);
+  const T = (ko: string, en: string, ar: string) => (l === 'ko' ? ko : l === 'ar' ? ar : en);
+  const needSize = sizes.length > 0 && !size;
 
   const waText = [
     `Hi Bellinagrigia! I'd like to order: ${titleEn}`,
@@ -59,6 +68,48 @@ export default function OrderPanel({
         </div>
       )}
 
+      {checkout ? (
+        <div className="mt-8 space-y-3">
+          {needSize && <p className="text-xs text-ink-soft">{T('사이즈를 선택해 주세요', 'Please choose a size', 'يرجى اختيار المقاس')}</p>}
+          <Link
+            href={`/${l}/checkout?buy=${encodeURIComponent(slug)}&size=${encodeURIComponent(size ?? '')}`}
+            aria-disabled={needSize}
+            onClick={(e) => (needSize ? e.preventDefault() : track('buy_now_click', { productSlug: slug, size }))}
+            className={`block bg-ink px-8 py-4 text-center text-sm uppercase tracking-widest text-accent-ink ${needSize ? 'opacity-40' : 'hover:opacity-85'}`}
+          >
+            {T('바로 구매', 'Buy now', 'اشترِ الآن')}
+          </Link>
+          <button
+            type="button"
+            disabled={needSize}
+            onClick={() => {
+              addToCart(slug, size ?? '');
+              setAdded(true);
+              track('add_to_cart', { productSlug: slug, size });
+            }}
+            className="block w-full border border-ink px-8 py-4 text-center text-sm uppercase tracking-widest hover:bg-surface disabled:opacity-40"
+          >
+            {T('장바구니 담기', 'Add to bag', 'أضف إلى الحقيبة')}
+          </button>
+          {added && (
+            <p className="text-center text-xs">
+              {T('장바구니에 담았어요 · ', 'Added · ', 'تمت الإضافة · ')}
+              <Link href={`/${l}/checkout`} className="underline">
+                {T('장바구니 보기', 'View bag', 'عرض الحقيبة')}
+              </Link>
+            </p>
+          )}
+          <TrackedLink
+            href={waHref}
+            newTab
+            event="order_whatsapp_click"
+            props={{ productSlug: slug, size }}
+            className="block text-center text-xs uppercase tracking-widest text-ink-soft underline"
+          >
+            {T('와츠앱으로 문의하기', 'Ask us on WhatsApp', 'اسألنا عبر واتساب')}
+          </TrackedLink>
+        </div>
+      ) : (
       <div className="mt-8 space-y-3">
         <TrackedLink
           href={waHref}
@@ -97,6 +148,7 @@ export default function OrderPanel({
               : 'Pickup & delivery arranged in the WhatsApp chat'}
         </p>
       </div>
+      )}
     </>
   );
 }
